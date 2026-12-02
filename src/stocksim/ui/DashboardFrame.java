@@ -12,7 +12,11 @@ import javax.swing.UIDefaults;
 import java.awt.Color;
 import java.net.CacheRequest;
 import javax.swing.BorderFactory;
+import javax.swing.DefaultListCellRenderer;
+import javax.swing.JComboBox;
 import javax.swing.JLabel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
 
 /**
  *
@@ -30,6 +34,8 @@ public class DashboardFrame extends javax.swing.JFrame {
     public DashboardFrame(User user) {
         initComponents();
         navColors();
+        styleComboBox(jComboBox1);
+        styleComboBox(jComboBox2);
         configureTableHeader();
         jLabel4.setText("Welcome back, " + user.getUsername() + ". Here is your virtual account at a glance.");
         //cashLabel.setText(user.getAvailableCash() != null ? user.getAvailableCash().toString() : "0.00");
@@ -62,8 +68,7 @@ public class DashboardFrame extends javax.swing.JFrame {
         tradehistoryBTN = new javax.swing.JToggleButton();
         marketsimBTN = new javax.swing.JToggleButton();
         logoutBTN = new javax.swing.JButton();
-        pageCards = new javax.swing.JPanel();
-        dashboardPanel = new javax.swing.JPanel();
+        contentPanel = new javax.swing.JPanel();
         header = new javax.swing.JPanel();
         pageTitle = new javax.swing.JLabel();
         updatetime = new javax.swing.JLabel();
@@ -71,6 +76,8 @@ public class DashboardFrame extends javax.swing.JFrame {
         username = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
+        pageCards = new javax.swing.JPanel();
+        dashboardPanel = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
@@ -124,13 +131,6 @@ public class DashboardFrame extends javax.swing.JFrame {
         jButton3 = new javax.swing.JButton();
         jLabel23 = new javax.swing.JLabel();
         stockMarketPanel = new javax.swing.JPanel();
-        header1 = new javax.swing.JPanel();
-        pageTitle1 = new javax.swing.JLabel();
-        updatetime1 = new javax.swing.JLabel();
-        databaseStatusLabel1 = new javax.swing.JLabel();
-        username1 = new javax.swing.JLabel();
-        jPanel6 = new javax.swing.JPanel();
-        jLabel33 = new javax.swing.JLabel();
         roundedPanel5 = new stocksim.ui.RoundedPanel();
         jLabel34 = new javax.swing.JLabel();
         jLabel35 = new javax.swing.JLabel();
@@ -146,31 +146,46 @@ public class DashboardFrame extends javax.swing.JFrame {
         jButton6 = new javax.swing.JButton();
         jLabel68 = new javax.swing.JLabel();
         jLabel39 = new javax.swing.JLabel();
-        OrderBook = new javax.swing.JPanel();
-        header2 = new javax.swing.JPanel();
-        pageTitle2 = new javax.swing.JLabel();
-        updatetime2 = new javax.swing.JLabel();
-        databaseStatusLabel2 = new javax.swing.JLabel();
-        username2 = new javax.swing.JLabel();
-        jPanel8 = new javax.swing.JPanel();
-        jLabel42 = new javax.swing.JLabel();
+        PlaceOrder = new javax.swing.JPanel();
         jLabel69 = new javax.swing.JLabel();
         jPanel9 = new javax.swing.JPanel();
         pageTitle4 = new javax.swing.JLabel();
         jLabel62 = new javax.swing.JLabel();
         roundedPanel7 = new stocksim.ui.RoundedPanel();
+        jLabel33 = new javax.swing.JLabel();
+        jComboBox1 = new javax.swing.JComboBox<>();
+        jLabel42 = new javax.swing.JLabel();
+        jTextField1 = new javax.swing.JTextField();
+        jTextField2 = new javax.swing.JTextField();
+        jLabel47 = new javax.swing.JLabel();
+        jLabel63 = new javax.swing.JLabel();
+        jLabel64 = new javax.swing.JLabel();
+        roundedPanel13 = new stocksim.ui.RoundedPanel();
+        jLabel65 = new javax.swing.JLabel();
+        jLabel66 = new javax.swing.JLabel();
+        jButton11 = new javax.swing.JButton();
+        jButton12 = new javax.swing.JButton();
+        jToggleButton1 = new javax.swing.JToggleButton();
+        jToggleButton2 = new javax.swing.JToggleButton();
         roundedPanel11 = new stocksim.ui.RoundedPanel();
+        jLabel71 = new javax.swing.JLabel();
+        jLabel72 = new javax.swing.JLabel();
+        jLabel73 = new javax.swing.JLabel();
+        jLabel74 = new javax.swing.JLabel();
+        jLabel75 = new javax.swing.JLabel();
         roundedPanel12 = new stocksim.ui.RoundedPanel();
+        jLabel48 = new javax.swing.JLabel();
+        jLabel49 = new javax.swing.JLabel();
+        jLabel50 = new javax.swing.JLabel();
+        jLabel51 = new javax.swing.JLabel();
+        jLabel52 = new javax.swing.JLabel();
+        jLabel59 = new javax.swing.JLabel();
+        jLabel60 = new javax.swing.JLabel();
+        jLabel61 = new javax.swing.JLabel();
+        jLabel67 = new javax.swing.JLabel();
         jPanel10 = new javax.swing.JPanel();
         jLabel46 = new javax.swing.JLabel();
-        PlaceOrder = new javax.swing.JPanel();
-        header3 = new javax.swing.JPanel();
-        pageTitle3 = new javax.swing.JLabel();
-        updatetime3 = new javax.swing.JLabel();
-        databaseStatusLabel3 = new javax.swing.JLabel();
-        username3 = new javax.swing.JLabel();
-        jPanel11 = new javax.swing.JPanel();
-        jLabel52 = new javax.swing.JLabel();
+        OrderBook = new javax.swing.JPanel();
         jLabel70 = new javax.swing.JLabel();
         jPanel12 = new javax.swing.JPanel();
         jComboBox2 = new javax.swing.JComboBox<>();
@@ -190,15 +205,44 @@ public class DashboardFrame extends javax.swing.JFrame {
         jScrollPane6 = new javax.swing.JScrollPane();
         jTable6 = new javax.swing.JTable();
         jPanel15 = new javax.swing.JPanel();
-        jLabel59 = new javax.swing.JLabel();
-        jLabel60 = new javax.swing.JLabel();
-        jLabel61 = new javax.swing.JLabel();
+        roundedPanel8 = new stocksim.ui.RoundedPanel();
+        jLabel43 = new javax.swing.JLabel();
+        jLabel44 = new javax.swing.JLabel();
+        jLabel45 = new javax.swing.JLabel();
+        MyPortfolio = new javax.swing.JPanel();
+        jPanel6 = new javax.swing.JPanel();
+        statsPanel1 = new javax.swing.JPanel();
+        availableCashCard1 = new stocksim.ui.RoundedPanel();
+        jLabel78 = new javax.swing.JLabel();
+        jLabel79 = new javax.swing.JLabel();
+        jLabel80 = new javax.swing.JLabel();
+        reservedCashCard1 = new stocksim.ui.RoundedPanel();
+        jLabel81 = new javax.swing.JLabel();
+        jLabel82 = new javax.swing.JLabel();
+        jLabel83 = new javax.swing.JLabel();
+        portfolioValueCard1 = new stocksim.ui.RoundedPanel();
+        jLabel84 = new javax.swing.JLabel();
+        jLabel85 = new javax.swing.JLabel();
+        jLabel86 = new javax.swing.JLabel();
+        unrealizedProfitCard1 = new stocksim.ui.RoundedPanel();
+        jLabel87 = new javax.swing.JLabel();
+        jLabel88 = new javax.swing.JLabel();
+        jLabel89 = new javax.swing.JLabel();
+        activeOrdersCard1 = new stocksim.ui.RoundedPanel();
+        jLabel90 = new javax.swing.JLabel();
+        jLabel91 = new javax.swing.JLabel();
+        jLabel92 = new javax.swing.JLabel();
+        jLabel107 = new javax.swing.JLabel();
+        jLabel76 = new javax.swing.JLabel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        jTable3 = new javax.swing.JTable();
 
         jLabel8.setText("jLabel8");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         backgroundPanel.setBackground(new java.awt.Color(16, 24, 39));
+        backgroundPanel.setLayout(new java.awt.BorderLayout());
 
         sideNav.setBackground(new java.awt.Color(19, 30, 47));
 
@@ -249,6 +293,7 @@ public class DashboardFrame extends javax.swing.JFrame {
         placeorderBTN.setText("04 Place Order");
         placeorderBTN.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         placeorderBTN.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
+        placeorderBTN.addActionListener(this::placeorderBTNActionPerformed);
 
         myportfolioBTN.setBackground(new java.awt.Color(19, 30, 47));
         buttonGroup1.add(myportfolioBTN);
@@ -257,6 +302,7 @@ public class DashboardFrame extends javax.swing.JFrame {
         myportfolioBTN.setText("05 My Portfolio");
         myportfolioBTN.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         myportfolioBTN.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
+        myportfolioBTN.addActionListener(this::myportfolioBTNActionPerformed);
 
         myorderBTN.setBackground(new java.awt.Color(19, 30, 47));
         buttonGroup1.add(myorderBTN);
@@ -281,6 +327,7 @@ public class DashboardFrame extends javax.swing.JFrame {
         marketsimBTN.setText("08 Market Simulation");
         marketsimBTN.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         marketsimBTN.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
+        marketsimBTN.addActionListener(this::marketsimBTNActionPerformed);
 
         logoutBTN.setBackground(new java.awt.Color(19, 30, 47));
         logoutBTN.setFont(new java.awt.Font("Inter 24pt Medium", 0, 12)); // NOI18N
@@ -306,7 +353,7 @@ public class DashboardFrame extends javax.swing.JFrame {
                     .addComponent(myportfolioBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(myorderBTN, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(tradehistoryBTN, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(marketsimBTN, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 184, Short.MAX_VALUE)
+                    .addComponent(marketsimBTN, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 172, Short.MAX_VALUE)
                     .addGroup(sideNavLayout.createSequentialGroup()
                         .addGap(15, 15, 15)
                         .addGroup(sideNavLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -343,15 +390,14 @@ public class DashboardFrame extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(marketsimBTN)
                 .addGap(50, 50, 50)
-                .addComponent(logoutBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(logoutBTN, javax.swing.GroupLayout.DEFAULT_SIZE, 199, Short.MAX_VALUE))
         );
 
         sideNavLayout.linkSize(javax.swing.SwingConstants.VERTICAL, new java.awt.Component[] {dashboardBTN, marketsimBTN, myorderBTN, myportfolioBTN, orderbookBTN, placeorderBTN, stockMarketBTN, tradehistoryBTN});
 
-        pageCards.setBackground(new java.awt.Color(16, 24, 39));
-        pageCards.setLayout(new java.awt.CardLayout());
+        backgroundPanel.add(sideNav, java.awt.BorderLayout.WEST);
 
-        dashboardPanel.setBackground(new java.awt.Color(16, 24, 39));
+        contentPanel.setLayout(new java.awt.BorderLayout());
 
         header.setBackground(new java.awt.Color(16, 24, 39));
 
@@ -411,8 +457,15 @@ public class DashboardFrame extends javax.swing.JFrame {
                             .addComponent(username))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addContainerGap(34, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
+
+        contentPanel.add(header, java.awt.BorderLayout.NORTH);
+
+        pageCards.setBackground(new java.awt.Color(16, 24, 39));
+        pageCards.setLayout(new java.awt.CardLayout());
+
+        dashboardPanel.setBackground(new java.awt.Color(16, 24, 39));
 
         jPanel2.setBackground(new java.awt.Color(16, 24, 39));
 
@@ -451,7 +504,7 @@ public class DashboardFrame extends javax.swing.JFrame {
                     .addComponent(jLabel9)
                     .addComponent(jLabel10)
                     .addComponent(jLabel11))
-                .addContainerGap(67, Short.MAX_VALUE))
+                .addContainerGap(98, Short.MAX_VALUE))
         );
         availableCashCardLayout.setVerticalGroup(
             availableCashCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -491,7 +544,7 @@ public class DashboardFrame extends javax.swing.JFrame {
                     .addComponent(jLabel5)
                     .addComponent(jLabel6)
                     .addComponent(jLabel7))
-                .addContainerGap(67, Short.MAX_VALUE))
+                .addContainerGap(98, Short.MAX_VALUE))
         );
         reservedCashCardLayout.setVerticalGroup(
             reservedCashCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -531,7 +584,7 @@ public class DashboardFrame extends javax.swing.JFrame {
                     .addComponent(jLabel12)
                     .addComponent(jLabel13)
                     .addComponent(jLabel14))
-                .addContainerGap(63, Short.MAX_VALUE))
+                .addContainerGap(98, Short.MAX_VALUE))
         );
         portfolioValueCardLayout.setVerticalGroup(
             portfolioValueCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -571,7 +624,7 @@ public class DashboardFrame extends javax.swing.JFrame {
                     .addComponent(jLabel15)
                     .addComponent(jLabel16)
                     .addComponent(jLabel17))
-                .addContainerGap(67, Short.MAX_VALUE))
+                .addContainerGap(98, Short.MAX_VALUE))
         );
         unrealizedProfitCardLayout.setVerticalGroup(
             unrealizedProfitCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -611,7 +664,7 @@ public class DashboardFrame extends javax.swing.JFrame {
                     .addComponent(jLabel18)
                     .addComponent(jLabel19)
                     .addComponent(jLabel20))
-                .addContainerGap(67, Short.MAX_VALUE))
+                .addContainerGap(98, Short.MAX_VALUE))
         );
         activeOrdersCardLayout.setVerticalGroup(
             activeOrdersCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -636,7 +689,7 @@ public class DashboardFrame extends javax.swing.JFrame {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel4)
                     .addComponent(jLabel3)
-                    .addComponent(statsPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 979, Short.MAX_VALUE))
+                    .addComponent(statsPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 1189, Short.MAX_VALUE))
                 .addGap(24, 24, 24))
         );
         jPanel2Layout.setVerticalGroup(
@@ -824,7 +877,7 @@ public class DashboardFrame extends javax.swing.JFrame {
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(34, Short.MAX_VALUE))
+                .addContainerGap(99, Short.MAX_VALUE))
         );
 
         roundedPanel3.setBackground(new java.awt.Color(27, 38, 56));
@@ -886,7 +939,7 @@ public class DashboardFrame extends javax.swing.JFrame {
             .addGroup(jPanel7Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel37)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 167, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 271, Short.MAX_VALUE)
                 .addComponent(jLabel38)
                 .addGap(15, 15, 15))
         );
@@ -927,7 +980,7 @@ public class DashboardFrame extends javax.swing.JFrame {
                 .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(51, Short.MAX_VALUE))
+                .addContainerGap(99, Short.MAX_VALUE))
         );
 
         jButton1.setBackground(new java.awt.Color(34, 197, 94));
@@ -952,17 +1005,16 @@ public class DashboardFrame extends javax.swing.JFrame {
         dashboardPanel.setLayout(dashboardPanelLayout);
         dashboardPanelLayout.setHorizontalGroup(
             dashboardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(header, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(jPanel2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(dashboardPanelLayout.createSequentialGroup()
                 .addGap(34, 34, 34)
                 .addGroup(dashboardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel23)
                     .addGroup(dashboardPanelLayout.createSequentialGroup()
-                        .addComponent(roundedPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 598, Short.MAX_VALUE)
+                        .addComponent(roundedPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 701, Short.MAX_VALUE)
                         .addGap(10, 10, 10)
                         .addGroup(dashboardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(roundedPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, 378, Short.MAX_VALUE)
+                            .addComponent(roundedPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, 485, Short.MAX_VALUE)
                             .addComponent(roundedPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addGroup(dashboardPanelLayout.createSequentialGroup()
                         .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -978,14 +1030,13 @@ public class DashboardFrame extends javax.swing.JFrame {
         dashboardPanelLayout.setVerticalGroup(
             dashboardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(dashboardPanelLayout.createSequentialGroup()
-                .addComponent(header, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(30, 30, 30)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(dashboardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(roundedPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 297, Short.MAX_VALUE)
+                    .addComponent(roundedPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 402, Short.MAX_VALUE)
                     .addGroup(dashboardPanelLayout.createSequentialGroup()
-                        .addComponent(roundedPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, 146, Short.MAX_VALUE)
+                        .addComponent(roundedPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, 206, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(roundedPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -1004,67 +1055,6 @@ public class DashboardFrame extends javax.swing.JFrame {
         pageCards.add(dashboardPanel, "dashboardCard");
 
         stockMarketPanel.setBackground(new java.awt.Color(16, 24, 39));
-
-        header1.setBackground(new java.awt.Color(16, 24, 39));
-
-        pageTitle1.setFont(new java.awt.Font("Inter", 1, 24)); // NOI18N
-        pageTitle1.setForeground(new java.awt.Color(255, 255, 255));
-        pageTitle1.setText("Stock Market");
-
-        updatetime1.setFont(new java.awt.Font("Inter", 0, 12)); // NOI18N
-        updatetime1.setForeground(new java.awt.Color(255, 255, 255));
-        updatetime1.setText("Last update: Nov 20, 2026 · 16:00 ET");
-
-        databaseStatusLabel1.setFont(new java.awt.Font("Inter", 0, 12)); // NOI18N
-        databaseStatusLabel1.setForeground(new java.awt.Color(102, 255, 102));
-        databaseStatusLabel1.setText("● Database connected");
-
-        username1.setFont(new java.awt.Font("Inter", 0, 12)); // NOI18N
-        username1.setForeground(new java.awt.Color(255, 255, 255));
-        username1.setText("Username");
-
-        jPanel6.setBackground(new java.awt.Color(29, 49, 80));
-        jPanel6.setLayout(new java.awt.GridBagLayout());
-
-        jLabel33.setFont(new java.awt.Font("Inter", 1, 10)); // NOI18N
-        jLabel33.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel33.setText("DEMO DATA • USD");
-        jPanel6.add(jLabel33, new java.awt.GridBagConstraints());
-
-        javax.swing.GroupLayout header1Layout = new javax.swing.GroupLayout(header1);
-        header1.setLayout(header1Layout);
-        header1Layout.setHorizontalGroup(
-            header1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, header1Layout.createSequentialGroup()
-                .addGap(33, 33, 33)
-                .addGroup(header1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(pageTitle1)
-                    .addComponent(updatetime1))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(databaseStatusLabel1)
-                .addGap(18, 18, 18)
-                .addGroup(header1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(username1, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(24, 24, 24))
-        );
-        header1Layout.setVerticalGroup(
-            header1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(header1Layout.createSequentialGroup()
-                .addGap(21, 21, 21)
-                .addGroup(header1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(header1Layout.createSequentialGroup()
-                        .addComponent(pageTitle1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(updatetime1))
-                    .addGroup(header1Layout.createSequentialGroup()
-                        .addGroup(header1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(databaseStatusLabel1)
-                            .addComponent(username1))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addContainerGap(20, Short.MAX_VALUE))
-        );
 
         roundedPanel5.setBackground(new java.awt.Color(25, 45, 72));
 
@@ -1085,7 +1075,7 @@ public class DashboardFrame extends javax.swing.JFrame {
                 .addGroup(roundedPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel34)
                     .addComponent(jLabel35))
-                .addContainerGap(432, Short.MAX_VALUE))
+                .addContainerGap(658, Short.MAX_VALUE))
         );
         roundedPanel5Layout.setVerticalGroup(
             roundedPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1148,7 +1138,7 @@ public class DashboardFrame extends javax.swing.JFrame {
                 .addGap(15, 15, 15)
                 .addComponent(stockMarketPanelheader1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 292, Short.MAX_VALUE)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 301, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -1185,7 +1175,7 @@ public class DashboardFrame extends javax.swing.JFrame {
                 .addGroup(roundedPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel41)
                     .addComponent(jLabel40))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 302, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 511, Short.MAX_VALUE)
                 .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 153, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 153, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1226,7 +1216,6 @@ public class DashboardFrame extends javax.swing.JFrame {
         stockMarketPanel.setLayout(stockMarketPanelLayout);
         stockMarketPanelLayout.setHorizontalGroup(
             stockMarketPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(header1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(stockMarketPanelLayout.createSequentialGroup()
                 .addGap(34, 34, 34)
                 .addGroup(stockMarketPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1234,98 +1223,32 @@ public class DashboardFrame extends javax.swing.JFrame {
                     .addComponent(jLabel68)
                     .addComponent(roundedPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(26, 26, 26))
-            .addGroup(stockMarketPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(stockMarketPanelLayout.createSequentialGroup()
-                    .addGap(28, 28, 28)
-                    .addGroup(stockMarketPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                        .addComponent(roundedPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, 982, Short.MAX_VALUE)
-                        .addComponent(roundedPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGap(29, 29, 29)))
+            .addGroup(stockMarketPanelLayout.createSequentialGroup()
+                .addGap(34, 34, 34)
+                .addGroup(stockMarketPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(roundedPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, 1205, Short.MAX_VALUE)
+                    .addComponent(roundedPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
         );
         stockMarketPanelLayout.setVerticalGroup(
             stockMarketPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(stockMarketPanelLayout.createSequentialGroup()
-                .addComponent(header1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 456, Short.MAX_VALUE)
+                .addGap(17, 17, 17)
+                .addComponent(roundedPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(roundedPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, 351, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
                 .addComponent(jLabel39)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(roundedPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(105, 105, 105)
                 .addComponent(jLabel68)
                 .addContainerGap())
-            .addGroup(stockMarketPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(stockMarketPanelLayout.createSequentialGroup()
-                    .addGap(111, 111, 111)
-                    .addComponent(roundedPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGap(18, 18, 18)
-                    .addComponent(roundedPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, 343, Short.MAX_VALUE)
-                    .addGap(136, 136, 136)))
         );
 
         pageCards.add(stockMarketPanel, "StockMarketPanelCard");
 
-        OrderBook.setBackground(new java.awt.Color(16, 24, 39));
-
-        header2.setBackground(new java.awt.Color(16, 24, 39));
-
-        pageTitle2.setFont(new java.awt.Font("Inter", 1, 24)); // NOI18N
-        pageTitle2.setForeground(new java.awt.Color(255, 255, 255));
-        pageTitle2.setText("Place Order");
-
-        updatetime2.setFont(new java.awt.Font("Inter", 0, 12)); // NOI18N
-        updatetime2.setForeground(new java.awt.Color(255, 255, 255));
-        updatetime2.setText("Last update: Nov 20, 2026 · 16:00 ET");
-
-        databaseStatusLabel2.setFont(new java.awt.Font("Inter", 0, 12)); // NOI18N
-        databaseStatusLabel2.setForeground(new java.awt.Color(102, 255, 102));
-        databaseStatusLabel2.setText("● Database connected");
-
-        username2.setFont(new java.awt.Font("Inter", 0, 12)); // NOI18N
-        username2.setForeground(new java.awt.Color(255, 255, 255));
-        username2.setText("Username");
-
-        jPanel8.setBackground(new java.awt.Color(29, 49, 80));
-        jPanel8.setLayout(new java.awt.GridBagLayout());
-
-        jLabel42.setFont(new java.awt.Font("Inter", 1, 10)); // NOI18N
-        jLabel42.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel42.setText("DEMO DATA • USD");
-        jPanel8.add(jLabel42, new java.awt.GridBagConstraints());
-
-        javax.swing.GroupLayout header2Layout = new javax.swing.GroupLayout(header2);
-        header2.setLayout(header2Layout);
-        header2Layout.setHorizontalGroup(
-            header2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, header2Layout.createSequentialGroup()
-                .addGap(33, 33, 33)
-                .addGroup(header2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(pageTitle2)
-                    .addComponent(updatetime2))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 480, Short.MAX_VALUE)
-                .addComponent(databaseStatusLabel2)
-                .addGap(18, 18, 18)
-                .addGroup(header2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(username2, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(24, 24, 24))
-        );
-        header2Layout.setVerticalGroup(
-            header2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(header2Layout.createSequentialGroup()
-                .addGap(21, 21, 21)
-                .addGroup(header2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(header2Layout.createSequentialGroup()
-                        .addComponent(pageTitle2)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(updatetime2))
-                    .addGroup(header2Layout.createSequentialGroup()
-                        .addGroup(header2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(databaseStatusLabel2)
-                            .addComponent(username2))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jPanel8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addContainerGap(20, Short.MAX_VALUE))
-        );
+        PlaceOrder.setBackground(new java.awt.Color(16, 24, 39));
 
         jLabel69.setFont(new java.awt.Font("Inter 28pt", 0, 10)); // NOI18N
         jLabel69.setForeground(new java.awt.Color(255, 255, 255));
@@ -1338,45 +1261,302 @@ public class DashboardFrame extends javax.swing.JFrame {
         pageTitle4.setText("New Limit Order");
 
         jLabel62.setFont(new java.awt.Font("Inter", 0, 12)); // NOI18N
+        jLabel62.setForeground(new java.awt.Color(255, 255, 255));
         jLabel62.setText("Set the maximum buy price or minimum sell price.");
 
         roundedPanel7.setBackground(new java.awt.Color(27, 38, 56));
 
+        jLabel33.setFont(new java.awt.Font("Inter 24pt Medium", 0, 12)); // NOI18N
+        jLabel33.setForeground(new java.awt.Color(243, 246, 252));
+        jLabel33.setText("Stock symbol");
+
+        jComboBox1.setBackground(new java.awt.Color(16, 24, 39));
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "APPL - Apple", "NVDA - Nvidia", "MSFT - Microsoft" }));
+
+        jLabel42.setFont(new java.awt.Font("Inter 24pt Medium", 0, 12)); // NOI18N
+        jLabel42.setForeground(new java.awt.Color(243, 246, 252));
+        jLabel42.setText("Quantity (shares)");
+
+        jTextField1.setBackground(new java.awt.Color(16, 24, 39));
+        jTextField1.setFont(new java.awt.Font("Inter 28pt", 0, 18)); // NOI18N
+        jTextField1.setForeground(new java.awt.Color(255, 255, 255));
+        jTextField1.setText("0");
+
+        jTextField2.setBackground(new java.awt.Color(16, 24, 39));
+        jTextField2.setFont(new java.awt.Font("Inter 28pt", 0, 18)); // NOI18N
+        jTextField2.setForeground(new java.awt.Color(255, 255, 255));
+
+        jLabel47.setFont(new java.awt.Font("Inter 24pt Medium", 0, 12)); // NOI18N
+        jLabel47.setForeground(new java.awt.Color(243, 246, 252));
+        jLabel47.setText("Limit price (USD)");
+
+        jLabel63.setFont(new java.awt.Font("Inter", 0, 12)); // NOI18N
+        jLabel63.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel63.setText("Whole shares only, and must be greater than zero");
+
+        jLabel64.setFont(new java.awt.Font("Inter", 0, 12)); // NOI18N
+        jLabel64.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel64.setText("Reference $185.50  ·  Price date Nov 20, 2026");
+
+        roundedPanel13.setBackground(new java.awt.Color(20, 43, 35));
+
+        jLabel65.setFont(new java.awt.Font("Inter", 0, 12)); // NOI18N
+        jLabel65.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel65.setText("Available cash");
+
+        jLabel66.setFont(new java.awt.Font("Inter", 0, 12)); // NOI18N
+        jLabel66.setForeground(new java.awt.Color(134, 239, 172));
+        jLabel66.setText("$3,734.00");
+
+        javax.swing.GroupLayout roundedPanel13Layout = new javax.swing.GroupLayout(roundedPanel13);
+        roundedPanel13.setLayout(roundedPanel13Layout);
+        roundedPanel13Layout.setHorizontalGroup(
+            roundedPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(roundedPanel13Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel65)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel66)
+                .addGap(20, 20, 20))
+        );
+        roundedPanel13Layout.setVerticalGroup(
+            roundedPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, roundedPanel13Layout.createSequentialGroup()
+                .addContainerGap(22, Short.MAX_VALUE)
+                .addGroup(roundedPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel65)
+                    .addComponent(jLabel66))
+                .addGap(18, 18, 18))
+        );
+
+        jButton11.setBackground(new java.awt.Color(34, 197, 94));
+        jButton11.setFont(new java.awt.Font("Inter 28pt SemiBold", 0, 12)); // NOI18N
+        jButton11.setForeground(new java.awt.Color(0, 0, 0));
+        jButton11.setText("Confirm Order");
+
+        jButton12.setBackground(new java.awt.Color(27, 38, 56));
+        jButton12.setFont(new java.awt.Font("Inter 28pt SemiBold", 0, 12)); // NOI18N
+        jButton12.setForeground(new java.awt.Color(255, 255, 255));
+        jButton12.setText("Clear");
+        jButton12.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 1, true), null));
+
+        jToggleButton1.setText("BUY");
+
+        jToggleButton2.setText("SELL");
+        jToggleButton2.addActionListener(this::jToggleButton2ActionPerformed);
+
         javax.swing.GroupLayout roundedPanel7Layout = new javax.swing.GroupLayout(roundedPanel7);
         roundedPanel7.setLayout(roundedPanel7Layout);
         roundedPanel7Layout.setHorizontalGroup(
-            roundedPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 602, Short.MAX_VALUE)
-        );
-        roundedPanel7Layout.setVerticalGroup(
-            roundedPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 366, Short.MAX_VALUE)
+            roundedPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, roundedPanel7Layout.createSequentialGroup()
+                .addGap(10, 10, 10)
+                .addGroup(roundedPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(roundedPanel7Layout.createSequentialGroup()
+                        .addGroup(roundedPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel33)
+                            .addComponent(jLabel64)
+                            .addComponent(jLabel63)
+                            .addGroup(roundedPanel7Layout.createSequentialGroup()
+                                .addGap(9, 9, 9)
+                                .addComponent(jToggleButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 257, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jToggleButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(15, 15, 15))
+                    .addGroup(roundedPanel7Layout.createSequentialGroup()
+                        .addGroup(roundedPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(roundedPanel7Layout.createSequentialGroup()
+                                .addComponent(jButton11, javax.swing.GroupLayout.PREFERRED_SIZE, 467, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jButton12, javax.swing.GroupLayout.PREFERRED_SIZE, 254, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(roundedPanel13, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jComboBox1, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, roundedPanel7Layout.createSequentialGroup()
+                                .addGroup(roundedPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel42)
+                                    .addComponent(jTextField1))
+                                .addGap(135, 135, 135)
+                                .addGroup(roundedPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel47)
+                                    .addComponent(jTextField2))))
+                        .addContainerGap())))
         );
 
+        roundedPanel7Layout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {jToggleButton1, jToggleButton2});
+
+        roundedPanel7Layout.setVerticalGroup(
+            roundedPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(roundedPanel7Layout.createSequentialGroup()
+                .addGap(15, 15, 15)
+                .addGroup(roundedPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jToggleButton1)
+                    .addComponent(jToggleButton2))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel33)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(20, 20, 20)
+                .addGroup(roundedPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel42)
+                    .addComponent(jLabel47))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(roundedPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel63)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel64)
+                .addGap(18, 18, 18)
+                .addComponent(roundedPanel13, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(53, 53, 53)
+                .addGroup(roundedPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButton11, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton12, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(33, 33, 33))
+        );
+
+        roundedPanel7Layout.linkSize(javax.swing.SwingConstants.VERTICAL, new java.awt.Component[] {jToggleButton1, jToggleButton2});
+
         roundedPanel11.setBackground(new java.awt.Color(27, 38, 56));
+
+        jLabel71.setFont(new java.awt.Font("Inter 28pt SemiBold", 0, 14)); // NOI18N
+        jLabel71.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel71.setText("Before you submit");
+
+        jLabel72.setForeground(new java.awt.Color(167, 181, 202));
+        jLabel72.setText("A limit order may fill in full, fill partially, or remain open.");
+
+        jLabel73.setForeground(new java.awt.Color(167, 181, 202));
+        jLabel73.setText("Unfilled shares stay in the book until matched");
+
+        jLabel74.setForeground(new java.awt.Color(167, 181, 202));
+        jLabel74.setText("or cancelled");
+
+        jLabel75.setFont(new java.awt.Font("Inter 24pt Medium", 0, 12)); // NOI18N
+        jLabel75.setForeground(new java.awt.Color(147, 197, 253));
+        jLabel75.setText("No market orders in version 1.0.");
 
         javax.swing.GroupLayout roundedPanel11Layout = new javax.swing.GroupLayout(roundedPanel11);
         roundedPanel11.setLayout(roundedPanel11Layout);
         roundedPanel11Layout.setHorizontalGroup(
             roundedPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 340, Short.MAX_VALUE)
+            .addGroup(roundedPanel11Layout.createSequentialGroup()
+                .addGap(19, 19, 19)
+                .addGroup(roundedPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel75)
+                    .addComponent(jLabel74)
+                    .addComponent(jLabel73)
+                    .addComponent(jLabel72)
+                    .addComponent(jLabel71))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         roundedPanel11Layout.setVerticalGroup(
             roundedPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 151, Short.MAX_VALUE)
+            .addGroup(roundedPanel11Layout.createSequentialGroup()
+                .addGap(17, 17, 17)
+                .addComponent(jLabel71)
+                .addGap(18, 18, 18)
+                .addComponent(jLabel72)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel73)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel74)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 49, Short.MAX_VALUE)
+                .addComponent(jLabel75)
+                .addGap(14, 14, 14))
         );
 
         roundedPanel12.setBackground(new java.awt.Color(27, 38, 56));
+
+        jLabel48.setFont(new java.awt.Font("Inter 28pt SemiBold", 0, 14)); // NOI18N
+        jLabel48.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel48.setText("Order estimate");
+
+        jLabel49.setFont(new java.awt.Font("Inter 28pt", 0, 12)); // NOI18N
+        jLabel49.setForeground(new java.awt.Color(167, 181, 202));
+        jLabel49.setText("Order type");
+
+        jLabel50.setFont(new java.awt.Font("Inter 28pt", 0, 12)); // NOI18N
+        jLabel50.setForeground(new java.awt.Color(167, 181, 202));
+        jLabel50.setText("Side / symbol");
+
+        jLabel51.setFont(new java.awt.Font("Inter 28pt", 0, 12)); // NOI18N
+        jLabel51.setForeground(new java.awt.Color(167, 181, 202));
+        jLabel51.setText("Quantity × limit");
+
+        jLabel52.setFont(new java.awt.Font("Inter 28pt", 0, 12)); // NOI18N
+        jLabel52.setForeground(new java.awt.Color(167, 181, 202));
+        jLabel52.setText("Estimated order value");
+
+        jLabel59.setFont(new java.awt.Font("Inter 28pt", 0, 12)); // NOI18N
+        jLabel59.setForeground(new java.awt.Color(167, 181, 202));
+        jLabel59.setText("LIMIT");
+
+        jLabel60.setFont(new java.awt.Font("Inter 28pt", 0, 12)); // NOI18N
+        jLabel60.setForeground(new java.awt.Color(167, 181, 202));
+        jLabel60.setText("BUY / AAPL");
+
+        jLabel61.setFont(new java.awt.Font("Inter 28pt", 0, 12)); // NOI18N
+        jLabel61.setForeground(new java.awt.Color(167, 181, 202));
+        jLabel61.setText("10 × $186.00");
+
+        jLabel67.setFont(new java.awt.Font("Inter 28pt", 0, 12)); // NOI18N
+        jLabel67.setForeground(new java.awt.Color(167, 181, 202));
+        jLabel67.setText("$1,860.00");
 
         javax.swing.GroupLayout roundedPanel12Layout = new javax.swing.GroupLayout(roundedPanel12);
         roundedPanel12.setLayout(roundedPanel12Layout);
         roundedPanel12Layout.setHorizontalGroup(
             roundedPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 340, Short.MAX_VALUE)
+            .addGroup(roundedPanel12Layout.createSequentialGroup()
+                .addGap(19, 19, 19)
+                .addGroup(roundedPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(roundedPanel12Layout.createSequentialGroup()
+                        .addComponent(jLabel48)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, roundedPanel12Layout.createSequentialGroup()
+                        .addGroup(roundedPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(roundedPanel12Layout.createSequentialGroup()
+                                .addComponent(jLabel52)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jLabel67))
+                            .addGroup(roundedPanel12Layout.createSequentialGroup()
+                                .addComponent(jLabel51)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jLabel61))
+                            .addGroup(roundedPanel12Layout.createSequentialGroup()
+                                .addComponent(jLabel50)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jLabel60))
+                            .addGroup(roundedPanel12Layout.createSequentialGroup()
+                                .addComponent(jLabel49)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jLabel59)))
+                        .addGap(19, 19, 19))))
         );
         roundedPanel12Layout.setVerticalGroup(
             roundedPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 197, Short.MAX_VALUE)
+            .addGroup(roundedPanel12Layout.createSequentialGroup()
+                .addGap(17, 17, 17)
+                .addComponent(jLabel48)
+                .addGap(12, 12, 12)
+                .addGroup(roundedPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel49)
+                    .addComponent(jLabel59))
+                .addGap(18, 18, 18)
+                .addGroup(roundedPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel50)
+                    .addComponent(jLabel60))
+                .addGap(18, 18, 18)
+                .addGroup(roundedPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel51)
+                    .addComponent(jLabel61))
+                .addGap(18, 18, 18)
+                .addGroup(roundedPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel52)
+                    .addComponent(jLabel67))
+                .addContainerGap(36, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout jPanel9Layout = new javax.swing.GroupLayout(jPanel9);
@@ -1393,10 +1573,10 @@ public class DashboardFrame extends javax.swing.JFrame {
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(jPanel9Layout.createSequentialGroup()
                         .addComponent(roundedPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGap(20, 20, 20)
                         .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(roundedPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(roundedPanel12, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(roundedPanel12, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(roundedPanel11, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addGap(23, 23, 23))))
         );
         jPanel9Layout.setVerticalGroup(
@@ -1410,11 +1590,13 @@ public class DashboardFrame extends javax.swing.JFrame {
                 .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(jPanel9Layout.createSequentialGroup()
                         .addComponent(roundedPanel12, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(roundedPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(roundedPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(14, Short.MAX_VALUE))
+                    .addComponent(roundedPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(0, 0, 0))
         );
+
+        jPanel9Layout.linkSize(javax.swing.SwingConstants.VERTICAL, new java.awt.Component[] {roundedPanel11, roundedPanel12});
 
         jPanel10.setBackground(new java.awt.Color(16, 24, 39));
 
@@ -1429,7 +1611,7 @@ public class DashboardFrame extends javax.swing.JFrame {
             .addGroup(jPanel10Layout.createSequentialGroup()
                 .addGap(33, 33, 33)
                 .addComponent(jLabel46)
-                .addContainerGap(618, Short.MAX_VALUE))
+                .addContainerGap(833, Short.MAX_VALUE))
         );
         jPanel10Layout.setVerticalGroup(
             jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1439,23 +1621,21 @@ public class DashboardFrame extends javax.swing.JFrame {
                 .addContainerGap(38, Short.MAX_VALUE))
         );
 
-        javax.swing.GroupLayout OrderBookLayout = new javax.swing.GroupLayout(OrderBook);
-        OrderBook.setLayout(OrderBookLayout);
-        OrderBookLayout.setHorizontalGroup(
-            OrderBookLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(header2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        javax.swing.GroupLayout PlaceOrderLayout = new javax.swing.GroupLayout(PlaceOrder);
+        PlaceOrder.setLayout(PlaceOrderLayout);
+        PlaceOrderLayout.setHorizontalGroup(
+            PlaceOrderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel9, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(OrderBookLayout.createSequentialGroup()
+            .addGroup(PlaceOrderLayout.createSequentialGroup()
                 .addGap(34, 34, 34)
                 .addComponent(jLabel69)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addComponent(jPanel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
-        OrderBookLayout.setVerticalGroup(
-            OrderBookLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(OrderBookLayout.createSequentialGroup()
-                .addComponent(header2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+        PlaceOrderLayout.setVerticalGroup(
+            PlaceOrderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(PlaceOrderLayout.createSequentialGroup()
+                .addGap(30, 30, 30)
                 .addComponent(jPanel9, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1464,70 +1644,9 @@ public class DashboardFrame extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        pageCards.add(OrderBook, "OrderBookCard");
+        pageCards.add(PlaceOrder, "PlaceOrderCard");
 
-        PlaceOrder.setBackground(new java.awt.Color(16, 24, 39));
-
-        header3.setBackground(new java.awt.Color(16, 24, 39));
-
-        pageTitle3.setFont(new java.awt.Font("Inter", 1, 24)); // NOI18N
-        pageTitle3.setForeground(new java.awt.Color(255, 255, 255));
-        pageTitle3.setText("Order Book");
-
-        updatetime3.setFont(new java.awt.Font("Inter", 0, 12)); // NOI18N
-        updatetime3.setForeground(new java.awt.Color(255, 255, 255));
-        updatetime3.setText("Last update: Nov 20, 2026 · 16:00 ET");
-
-        databaseStatusLabel3.setFont(new java.awt.Font("Inter", 0, 12)); // NOI18N
-        databaseStatusLabel3.setForeground(new java.awt.Color(102, 255, 102));
-        databaseStatusLabel3.setText("● Database connected");
-
-        username3.setFont(new java.awt.Font("Inter", 0, 12)); // NOI18N
-        username3.setForeground(new java.awt.Color(255, 255, 255));
-        username3.setText("Username");
-
-        jPanel11.setBackground(new java.awt.Color(29, 49, 80));
-        jPanel11.setLayout(new java.awt.GridBagLayout());
-
-        jLabel52.setFont(new java.awt.Font("Inter", 1, 10)); // NOI18N
-        jLabel52.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel52.setText("DEMO DATA • USD");
-        jPanel11.add(jLabel52, new java.awt.GridBagConstraints());
-
-        javax.swing.GroupLayout header3Layout = new javax.swing.GroupLayout(header3);
-        header3.setLayout(header3Layout);
-        header3Layout.setHorizontalGroup(
-            header3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, header3Layout.createSequentialGroup()
-                .addGap(33, 33, 33)
-                .addGroup(header3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(pageTitle3)
-                    .addComponent(updatetime3))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 480, Short.MAX_VALUE)
-                .addComponent(databaseStatusLabel3)
-                .addGap(18, 18, 18)
-                .addGroup(header3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(username3, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(24, 24, 24))
-        );
-        header3Layout.setVerticalGroup(
-            header3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(header3Layout.createSequentialGroup()
-                .addGap(21, 21, 21)
-                .addGroup(header3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(header3Layout.createSequentialGroup()
-                        .addComponent(pageTitle3)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(updatetime3))
-                    .addGroup(header3Layout.createSequentialGroup()
-                        .addGroup(header3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(databaseStatusLabel3)
-                            .addComponent(username3))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jPanel11, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addContainerGap(20, Short.MAX_VALUE))
-        );
+        OrderBook.setBackground(new java.awt.Color(16, 24, 39));
 
         jLabel70.setFont(new java.awt.Font("Inter 28pt", 0, 10)); // NOI18N
         jLabel70.setForeground(new java.awt.Color(255, 255, 255));
@@ -1563,7 +1682,7 @@ public class DashboardFrame extends javax.swing.JFrame {
         jPanel12Layout.setHorizontalGroup(
             jPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel12Layout.createSequentialGroup()
-                .addGap(30, 30, 30)
+                .addGap(34, 34, 34)
                 .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, 202, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(27, 27, 27)
                 .addGroup(jPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1637,8 +1756,8 @@ public class DashboardFrame extends javax.swing.JFrame {
                 .addComponent(jLabel55)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel56)
-                .addGap(18, 18, 18)
-                .addComponent(jScrollPane5, javax.swing.GroupLayout.DEFAULT_SIZE, 268, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane5, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
         );
 
         roundedPanel10.setBackground(new java.awt.Color(27, 38, 56));
@@ -1685,7 +1804,7 @@ public class DashboardFrame extends javax.swing.JFrame {
                 .addComponent(jLabel57)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel58)
-                .addGap(12, 12, 12))
+                .addGap(18, 18, 18))
             .addGroup(roundedPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, roundedPanel10Layout.createSequentialGroup()
                     .addGap(85, 85, 85)
@@ -1697,7 +1816,7 @@ public class DashboardFrame extends javax.swing.JFrame {
         jPanel14Layout.setHorizontalGroup(
             jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel14Layout.createSequentialGroup()
-                .addGap(30, 30, 30)
+                .addGap(34, 34, 34)
                 .addComponent(roundedPanel9, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(56, 56, 56)
                 .addComponent(roundedPanel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -1715,60 +1834,77 @@ public class DashboardFrame extends javax.swing.JFrame {
 
         jPanel15.setBackground(new java.awt.Color(16, 24, 39));
 
-        jLabel59.setFont(new java.awt.Font("Inter 24pt SemiBold", 0, 14)); // NOI18N
-        jLabel59.setForeground(new java.awt.Color(147, 197, 253));
-        jLabel59.setText("How price-time priority works");
+        roundedPanel8.setBackground(new java.awt.Color(25, 45, 72));
 
-        jLabel60.setFont(new java.awt.Font("Inter", 0, 12)); // NOI18N
-        jLabel60.setForeground(new java.awt.Color(167, 181, 202));
-        jLabel60.setText("Best price matches first. At the same limit price, the earliest order executes first. A buy limit can match asks at or below its limit.");
+        jLabel43.setFont(new java.awt.Font("Inter 28pt SemiBold", 0, 14)); // NOI18N
+        jLabel43.setForeground(new java.awt.Color(147, 197, 253));
+        jLabel43.setText("How price-time priority works");
 
-        jLabel61.setFont(new java.awt.Font("Inter", 0, 12)); // NOI18N
-        jLabel61.setForeground(new java.awt.Color(167, 181, 202));
-        jLabel61.setText("a sell limit can match bids at or above its limit. Trades execute at the resting order’s limit price.");
+        jLabel44.setFont(new java.awt.Font("Inter 28pt", 0, 12)); // NOI18N
+        jLabel44.setForeground(new java.awt.Color(167, 181, 202));
+        jLabel44.setText("Best price matches first. At the same limit price, the earliest order executes first. A buy limit can match asks at or below its limit;");
+
+        jLabel45.setFont(new java.awt.Font("Inter 28pt", 0, 12)); // NOI18N
+        jLabel45.setForeground(new java.awt.Color(167, 181, 202));
+        jLabel45.setText("a sell limit can match bids at or above its limit. Trades execute at the resting order’s limit price.");
+
+        javax.swing.GroupLayout roundedPanel8Layout = new javax.swing.GroupLayout(roundedPanel8);
+        roundedPanel8.setLayout(roundedPanel8Layout);
+        roundedPanel8Layout.setHorizontalGroup(
+            roundedPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(roundedPanel8Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addGroup(roundedPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel45)
+                    .addComponent(jLabel44)
+                    .addComponent(jLabel43))
+                .addContainerGap(478, Short.MAX_VALUE))
+        );
+        roundedPanel8Layout.setVerticalGroup(
+            roundedPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(roundedPanel8Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel43)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel44)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel45)
+                .addContainerGap())
+        );
 
         javax.swing.GroupLayout jPanel15Layout = new javax.swing.GroupLayout(jPanel15);
         jPanel15.setLayout(jPanel15Layout);
         jPanel15Layout.setHorizontalGroup(
             jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel15Layout.createSequentialGroup()
-                .addGap(33, 33, 33)
-                .addGroup(jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel61)
-                    .addComponent(jLabel60)
-                    .addComponent(jLabel59))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(34, 34, 34)
+                .addComponent(roundedPanel8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(32, 32, 32))
         );
         jPanel15Layout.setVerticalGroup(
             jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel15Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel59)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel60)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel61)
-                .addContainerGap(17, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel15Layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addComponent(roundedPanel8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
-        javax.swing.GroupLayout PlaceOrderLayout = new javax.swing.GroupLayout(PlaceOrder);
-        PlaceOrder.setLayout(PlaceOrderLayout);
-        PlaceOrderLayout.setHorizontalGroup(
-            PlaceOrderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(header3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        javax.swing.GroupLayout OrderBookLayout = new javax.swing.GroupLayout(OrderBook);
+        OrderBook.setLayout(OrderBookLayout);
+        OrderBookLayout.setHorizontalGroup(
+            OrderBookLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel12, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(jPanel14, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(PlaceOrderLayout.createSequentialGroup()
+            .addGroup(OrderBookLayout.createSequentialGroup()
                 .addGap(34, 34, 34)
                 .addComponent(jLabel70)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addComponent(jPanel15, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
-        PlaceOrderLayout.setVerticalGroup(
-            PlaceOrderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(PlaceOrderLayout.createSequentialGroup()
-                .addComponent(header3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+        OrderBookLayout.setVerticalGroup(
+            OrderBookLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(OrderBookLayout.createSequentialGroup()
+                .addGap(30, 30, 30)
                 .addComponent(jPanel12, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel14, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -1779,22 +1915,297 @@ public class DashboardFrame extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        pageCards.add(PlaceOrder, "OrderBookCard");
+        pageCards.add(OrderBook, "OrderBookCard");
 
-        javax.swing.GroupLayout backgroundPanelLayout = new javax.swing.GroupLayout(backgroundPanel);
-        backgroundPanel.setLayout(backgroundPanelLayout);
-        backgroundPanelLayout.setHorizontalGroup(
-            backgroundPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(backgroundPanelLayout.createSequentialGroup()
-                .addComponent(sideNav, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(pageCards, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        MyPortfolio.setBackground(new java.awt.Color(16, 24, 39));
+
+        jPanel6.setBackground(new java.awt.Color(16, 24, 39));
+
+        statsPanel1.setBackground(new java.awt.Color(16, 24, 39));
+        statsPanel1.setLayout(new java.awt.GridLayout(1, 5, 12, 0));
+
+        availableCashCard1.setBackground(new java.awt.Color(27, 38, 56));
+
+        jLabel78.setFont(new java.awt.Font("Inter 24pt Medium", 0, 12)); // NOI18N
+        jLabel78.setForeground(new java.awt.Color(167, 181, 202));
+        jLabel78.setText("Available Cash");
+
+        jLabel79.setFont(new java.awt.Font("Inter 28pt", 0, 10)); // NOI18N
+        jLabel79.setForeground(new java.awt.Color(167, 181, 202));
+        jLabel79.setText("Ready to trade");
+
+        jLabel80.setFont(new java.awt.Font("Inter 28pt SemiBold", 0, 24)); // NOI18N
+        jLabel80.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel80.setText("$3,734.00");
+
+        javax.swing.GroupLayout availableCashCard1Layout = new javax.swing.GroupLayout(availableCashCard1);
+        availableCashCard1.setLayout(availableCashCard1Layout);
+        availableCashCard1Layout.setHorizontalGroup(
+            availableCashCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(availableCashCard1Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addGroup(availableCashCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel78)
+                    .addComponent(jLabel79)
+                    .addComponent(jLabel80))
+                .addContainerGap(95, Short.MAX_VALUE))
         );
-        backgroundPanelLayout.setVerticalGroup(
-            backgroundPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(sideNav, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(pageCards, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        availableCashCard1Layout.setVerticalGroup(
+            availableCashCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, availableCashCard1Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel78)
+                .addGap(12, 12, 12)
+                .addComponent(jLabel80)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel79)
+                .addGap(12, 12, 12))
         );
+
+        statsPanel1.add(availableCashCard1);
+
+        reservedCashCard1.setBackground(new java.awt.Color(27, 38, 56));
+
+        jLabel81.setFont(new java.awt.Font("Inter 24pt Medium", 0, 12)); // NOI18N
+        jLabel81.setForeground(new java.awt.Color(167, 181, 202));
+        jLabel81.setText("Reserved Cash");
+
+        jLabel82.setFont(new java.awt.Font("Inter 28pt", 0, 10)); // NOI18N
+        jLabel82.setForeground(new java.awt.Color(167, 181, 202));
+        jLabel82.setText("Held for buy orders");
+
+        jLabel83.setFont(new java.awt.Font("Inter 28pt SemiBold", 0, 24)); // NOI18N
+        jLabel83.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel83.setText("$3,734.00");
+
+        javax.swing.GroupLayout reservedCashCard1Layout = new javax.swing.GroupLayout(reservedCashCard1);
+        reservedCashCard1.setLayout(reservedCashCard1Layout);
+        reservedCashCard1Layout.setHorizontalGroup(
+            reservedCashCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(reservedCashCard1Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addGroup(reservedCashCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel81)
+                    .addComponent(jLabel82)
+                    .addComponent(jLabel83))
+                .addContainerGap(95, Short.MAX_VALUE))
+        );
+        reservedCashCard1Layout.setVerticalGroup(
+            reservedCashCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, reservedCashCard1Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel81)
+                .addGap(12, 12, 12)
+                .addComponent(jLabel83)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel82)
+                .addGap(12, 12, 12))
+        );
+
+        statsPanel1.add(reservedCashCard1);
+
+        portfolioValueCard1.setBackground(new java.awt.Color(27, 38, 56));
+
+        jLabel84.setFont(new java.awt.Font("Inter 24pt Medium", 0, 12)); // NOI18N
+        jLabel84.setForeground(new java.awt.Color(167, 181, 202));
+        jLabel84.setText("Stock Market Value");
+
+        jLabel85.setFont(new java.awt.Font("Inter 28pt", 0, 10)); // NOI18N
+        jLabel85.setForeground(new java.awt.Color(167, 181, 202));
+        jLabel85.setText("Cash + stock value");
+
+        jLabel86.setFont(new java.awt.Font("Inter 28pt SemiBold", 0, 24)); // NOI18N
+        jLabel86.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel86.setText("$3,734.00");
+
+        javax.swing.GroupLayout portfolioValueCard1Layout = new javax.swing.GroupLayout(portfolioValueCard1);
+        portfolioValueCard1.setLayout(portfolioValueCard1Layout);
+        portfolioValueCard1Layout.setHorizontalGroup(
+            portfolioValueCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(portfolioValueCard1Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addGroup(portfolioValueCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel84)
+                    .addComponent(jLabel85)
+                    .addComponent(jLabel86))
+                .addContainerGap(95, Short.MAX_VALUE))
+        );
+        portfolioValueCard1Layout.setVerticalGroup(
+            portfolioValueCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, portfolioValueCard1Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel84)
+                .addGap(12, 12, 12)
+                .addComponent(jLabel86)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel85)
+                .addGap(12, 12, 12))
+        );
+
+        statsPanel1.add(portfolioValueCard1);
+
+        unrealizedProfitCard1.setBackground(new java.awt.Color(27, 38, 56));
+
+        jLabel87.setFont(new java.awt.Font("Inter 24pt Medium", 0, 12)); // NOI18N
+        jLabel87.setForeground(new java.awt.Color(167, 181, 202));
+        jLabel87.setText("Total Portfolio Value");
+
+        jLabel88.setFont(new java.awt.Font("Inter 28pt", 0, 10)); // NOI18N
+        jLabel88.setForeground(new java.awt.Color(167, 181, 202));
+        jLabel88.setText("+1.80% on holdings");
+
+        jLabel89.setFont(new java.awt.Font("Inter 28pt SemiBold", 0, 24)); // NOI18N
+        jLabel89.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel89.setText("$3,734.00");
+
+        javax.swing.GroupLayout unrealizedProfitCard1Layout = new javax.swing.GroupLayout(unrealizedProfitCard1);
+        unrealizedProfitCard1.setLayout(unrealizedProfitCard1Layout);
+        unrealizedProfitCard1Layout.setHorizontalGroup(
+            unrealizedProfitCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(unrealizedProfitCard1Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addGroup(unrealizedProfitCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel87)
+                    .addComponent(jLabel88)
+                    .addComponent(jLabel89))
+                .addContainerGap(95, Short.MAX_VALUE))
+        );
+        unrealizedProfitCard1Layout.setVerticalGroup(
+            unrealizedProfitCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, unrealizedProfitCard1Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel87)
+                .addGap(12, 12, 12)
+                .addComponent(jLabel89)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel88)
+                .addGap(12, 12, 12))
+        );
+
+        statsPanel1.add(unrealizedProfitCard1);
+
+        activeOrdersCard1.setBackground(new java.awt.Color(27, 38, 56));
+
+        jLabel90.setFont(new java.awt.Font("Inter 24pt Medium", 0, 12)); // NOI18N
+        jLabel90.setForeground(new java.awt.Color(167, 181, 202));
+        jLabel90.setText("Unrealized P/L");
+
+        jLabel91.setFont(new java.awt.Font("Inter 28pt", 0, 10)); // NOI18N
+        jLabel91.setForeground(new java.awt.Color(167, 181, 202));
+        jLabel91.setText("2 buy · 1 sell");
+
+        jLabel92.setFont(new java.awt.Font("Inter 28pt SemiBold", 0, 24)); // NOI18N
+        jLabel92.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel92.setText("$3,734.00");
+
+        javax.swing.GroupLayout activeOrdersCard1Layout = new javax.swing.GroupLayout(activeOrdersCard1);
+        activeOrdersCard1.setLayout(activeOrdersCard1Layout);
+        activeOrdersCard1Layout.setHorizontalGroup(
+            activeOrdersCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(activeOrdersCard1Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addGroup(activeOrdersCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel90)
+                    .addComponent(jLabel91)
+                    .addComponent(jLabel92))
+                .addContainerGap(95, Short.MAX_VALUE))
+        );
+        activeOrdersCard1Layout.setVerticalGroup(
+            activeOrdersCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, activeOrdersCard1Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel90)
+                .addGap(12, 12, 12)
+                .addComponent(jLabel92)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel91)
+                .addGap(12, 12, 12))
+        );
+
+        statsPanel1.add(activeOrdersCard1);
+
+        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
+        jPanel6.setLayout(jPanel6Layout);
+        jPanel6Layout.setHorizontalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel6Layout.createSequentialGroup()
+                .addGap(32, 32, 32)
+                .addComponent(statsPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 1176, Short.MAX_VALUE)
+                .addGap(24, 24, 24))
+        );
+        jPanel6Layout.setVerticalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel6Layout.createSequentialGroup()
+                .addGap(30, 30, 30)
+                .addComponent(statsPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        jLabel107.setFont(new java.awt.Font("Inter 28pt", 0, 10)); // NOI18N
+        jLabel107.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel107.setText("StockSim v1.0  /  LIMIT orders only");
+
+        jLabel76.setFont(new java.awt.Font("Inter 28pt SemiBold", 0, 24)); // NOI18N
+        jLabel76.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel76.setText("Your holdings");
+
+        jTable3.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null}
+            },
+            new String [] {
+                "Stock symbol", "Shares owned", "Reserved shares", "Avg. purchase price", "Reference price", "Market value", "Unrealized P/L", "Return (%)"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+        });
+        jScrollPane3.setViewportView(jTable3);
+
+        javax.swing.GroupLayout MyPortfolioLayout = new javax.swing.GroupLayout(MyPortfolio);
+        MyPortfolio.setLayout(MyPortfolioLayout);
+        MyPortfolioLayout.setHorizontalGroup(
+            MyPortfolioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel6, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(MyPortfolioLayout.createSequentialGroup()
+                .addGap(34, 34, 34)
+                .addGroup(MyPortfolioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(MyPortfolioLayout.createSequentialGroup()
+                        .addComponent(jLabel107)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(MyPortfolioLayout.createSequentialGroup()
+                        .addGroup(MyPortfolioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel76)
+                            .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 1174, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 24, Short.MAX_VALUE))))
+        );
+        MyPortfolioLayout.setVerticalGroup(
+            MyPortfolioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(MyPortfolioLayout.createSequentialGroup()
+                .addGap(30, 30, 30)
+                .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(37, 37, 37)
+                .addComponent(jLabel76)
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 354, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 29, Short.MAX_VALUE)
+                .addComponent(jLabel107)
+                .addContainerGap())
+        );
+
+        pageCards.add(MyPortfolio, "MyPortfolioCard");
+
+        contentPanel.add(pageCards, java.awt.BorderLayout.CENTER);
+
+        backgroundPanel.add(contentPanel, java.awt.BorderLayout.CENTER);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -1820,22 +2231,47 @@ public class DashboardFrame extends javax.swing.JFrame {
     private void stockMarketBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_stockMarketBTNActionPerformed
         card = (java.awt.CardLayout)pageCards.getLayout();
         card.show(pageCards, "StockMarketPanelCard");
-        jLabel41.setText("This is a test");
+        pageTitle.setText("Stock Market");
     }//GEN-LAST:event_stockMarketBTNActionPerformed
 
     private void dashboardBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dashboardBTNActionPerformed
         card = (java.awt.CardLayout)pageCards.getLayout();
         card.show(pageCards, "dashboardCard");
+        pageTitle.setText("Dashboard");
     }//GEN-LAST:event_dashboardBTNActionPerformed
 
     private void orderbookBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_orderbookBTNActionPerformed
        card = (java.awt.CardLayout)pageCards.getLayout();
        card.show(pageCards, "OrderBookCard");
+       pageTitle.setText("Order Book");
     }//GEN-LAST:event_orderbookBTNActionPerformed
 
     private void jComboBox2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox2ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jComboBox2ActionPerformed
+
+    private void placeorderBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_placeorderBTNActionPerformed
+        card = (java.awt.CardLayout)pageCards.getLayout();
+        card.show(pageCards, "PlaceOrderCard");
+        pageTitle.setText("Place Order");
+    }//GEN-LAST:event_placeorderBTNActionPerformed
+
+    private void jToggleButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton2ActionPerformed
+        jButton11.setBackground(new Color(239, 68, 68));
+        roundedPanel13.setBackground(new Color(59, 36, 44));
+        jLabel65.setText("Unreserved AAPL shares");
+        jLabel66.setText("10 shares");
+    }//GEN-LAST:event_jToggleButton2ActionPerformed
+
+    private void marketsimBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_marketsimBTNActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_marketsimBTNActionPerformed
+
+    private void myportfolioBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_myportfolioBTNActionPerformed
+        card = (java.awt.CardLayout)pageCards.getLayout();
+        card.show(pageCards, "MyPortfolioCard");
+        pageTitle.setText("My Portfolio");
+    }//GEN-LAST:event_myportfolioBTNActionPerformed
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
@@ -1861,33 +2297,72 @@ public class DashboardFrame extends javax.swing.JFrame {
                 .setVisible(true));
     }
     private void configureTableHeader() {
+        tableStyler(jTable1, jScrollPane1);
+        tableStyler(jTable2, jScrollPane2);
+        tableStyler(jTable5, jScrollPane5);
+        tableStyler(jTable6, jScrollPane6);
+        tableStyler(jTable3, jScrollPane3);
+    }
+    private void tableStyler(JTable jtable, JScrollPane jsScroll){
         JLabel headerLabel = new JLabel();
         headerLabel.setOpaque(true);
         headerLabel.setBackground(new Color(27, 38, 56));
         headerLabel.setForeground(new Color(167, 181, 202));
-        headerLabel.setFont(jTable1.getFont());
+        headerLabel.setFont(jtable.getFont());
         headerLabel.setBorder(
             BorderFactory.createEmptyBorder(8, 12, 8, 12)
         );
 
-        jTable1.getTableHeader().setDefaultRenderer(
+        jtable.getTableHeader().setDefaultRenderer(
             (table, value, isSelected, hasFocus, row, column) -> {
                 headerLabel.setText(value == null ? "" : value.toString());
                 return headerLabel;
             }
         );
-        jTable1.setBackground(new Color(27,38,56));
-        jScrollPane1.getViewport().setBackground(new Color(27, 38, 56));
-        jTable1.getTableHeader().setReorderingAllowed(false);
-        
+        jtable.setBackground(new Color(27,38,56));
+        jsScroll.getViewport().setBackground(new Color(27, 38, 56));
+        jtable.getTableHeader().setReorderingAllowed(false);
     }
-
+    private void styleComboBox(JComboBox jcombo){
+        Painter<JComboBox> backPainter = ((graphics, combobox, width, height) -> {
+           graphics.setColor(new Color(16, 24, 39));
+           graphics.fillRoundRect(0, 0, width, height, 10, 10);
+           graphics.setColor(new Color(48, 67, 94));
+           graphics.drawRoundRect(0, 0, width - 1, height - 1, 10, 10);
+        });
+        
+        UIDefaults overrides = new UIDefaults();
+        String[] states = {
+                "Enabled",
+                "Focused",
+                "MouseOver",
+                "Pressed",
+                "Focused+MouseOver",
+                "Focused+Pressed",
+                "Enabled+Selected"
+        };
+        for (String state : states) {
+            overrides.put("ComboBox[" + state + "].backgroundPainter", backPainter);
+        }
+        jcombo.putClientProperty("Nimbus.Overrides", overrides);
+        Color textColor = new Color(232, 237, 245);
+        DefaultListCellRenderer renderer = new DefaultListCellRenderer();
+        jcombo.setRenderer((list, value, index, selected, focused) -> {
+            renderer.getListCellRendererComponent(list, value, index, selected, focused);
+            renderer.setOpaque(index >= 0);
+            if (index == -1) {
+            renderer.setForeground(textColor);
+            }
+        return renderer;
+        });
+    }
     private void navColors(){
         Painter<JToggleButton> backgroundPainter = (graphics, button, width,
                 height) -> {
             graphics.setColor(button.isSelected() ? new Color(32, 61, 104) :
                     new Color(19, 30, 47));
             graphics.fillRoundRect(0, 0, width, height, 10, 10);
+
         };
         String[] states = {
             "Enabled",
@@ -1929,34 +2404,36 @@ public class DashboardFrame extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel MyPortfolio;
     private javax.swing.JPanel OrderBook;
     private javax.swing.JPanel PlaceOrder;
     private stocksim.ui.RoundedPanel activeOrdersCard;
+    private stocksim.ui.RoundedPanel activeOrdersCard1;
     private stocksim.ui.RoundedPanel availableCashCard;
+    private stocksim.ui.RoundedPanel availableCashCard1;
     private javax.swing.JPanel backgroundPanel;
     private javax.swing.ButtonGroup buttonGroup1;
+    private javax.swing.JPanel contentPanel;
     private javax.swing.JToggleButton dashboardBTN;
     private javax.swing.JPanel dashboardPanel;
     private javax.swing.JLabel databaseStatusLabel;
-    private javax.swing.JLabel databaseStatusLabel1;
-    private javax.swing.JLabel databaseStatusLabel2;
-    private javax.swing.JLabel databaseStatusLabel3;
     private javax.swing.JLabel descriptionLabel;
     private javax.swing.JPanel header;
-    private javax.swing.JPanel header1;
-    private javax.swing.JPanel header2;
-    private javax.swing.JPanel header3;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton10;
+    private javax.swing.JButton jButton11;
+    private javax.swing.JButton jButton12;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
     private javax.swing.JButton jButton6;
     private javax.swing.JButton jButton9;
+    private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JComboBox<String> jComboBox2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel107;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
@@ -1992,8 +2469,16 @@ public class DashboardFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel40;
     private javax.swing.JLabel jLabel41;
     private javax.swing.JLabel jLabel42;
+    private javax.swing.JLabel jLabel43;
+    private javax.swing.JLabel jLabel44;
+    private javax.swing.JLabel jLabel45;
     private javax.swing.JLabel jLabel46;
+    private javax.swing.JLabel jLabel47;
+    private javax.swing.JLabel jLabel48;
+    private javax.swing.JLabel jLabel49;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel50;
+    private javax.swing.JLabel jLabel51;
     private javax.swing.JLabel jLabel52;
     private javax.swing.JLabel jLabel53;
     private javax.swing.JLabel jLabel54;
@@ -2006,15 +2491,40 @@ public class DashboardFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel60;
     private javax.swing.JLabel jLabel61;
     private javax.swing.JLabel jLabel62;
+    private javax.swing.JLabel jLabel63;
+    private javax.swing.JLabel jLabel64;
+    private javax.swing.JLabel jLabel65;
+    private javax.swing.JLabel jLabel66;
+    private javax.swing.JLabel jLabel67;
     private javax.swing.JLabel jLabel68;
     private javax.swing.JLabel jLabel69;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel70;
+    private javax.swing.JLabel jLabel71;
+    private javax.swing.JLabel jLabel72;
+    private javax.swing.JLabel jLabel73;
+    private javax.swing.JLabel jLabel74;
+    private javax.swing.JLabel jLabel75;
+    private javax.swing.JLabel jLabel76;
+    private javax.swing.JLabel jLabel78;
+    private javax.swing.JLabel jLabel79;
     private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel80;
+    private javax.swing.JLabel jLabel81;
+    private javax.swing.JLabel jLabel82;
+    private javax.swing.JLabel jLabel83;
+    private javax.swing.JLabel jLabel84;
+    private javax.swing.JLabel jLabel85;
+    private javax.swing.JLabel jLabel86;
+    private javax.swing.JLabel jLabel87;
+    private javax.swing.JLabel jLabel88;
+    private javax.swing.JLabel jLabel89;
     private javax.swing.JLabel jLabel9;
+    private javax.swing.JLabel jLabel90;
+    private javax.swing.JLabel jLabel91;
+    private javax.swing.JLabel jLabel92;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;
-    private javax.swing.JPanel jPanel11;
     private javax.swing.JPanel jPanel12;
     private javax.swing.JPanel jPanel14;
     private javax.swing.JPanel jPanel15;
@@ -2024,16 +2534,21 @@ public class DashboardFrame extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel7;
-    private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JScrollPane jScrollPane5;
     private javax.swing.JScrollPane jScrollPane6;
     private javax.swing.JTable jTable1;
     private javax.swing.JTable jTable2;
+    private javax.swing.JTable jTable3;
     private javax.swing.JTable jTable5;
     private javax.swing.JTable jTable6;
+    private javax.swing.JTextField jTextField1;
+    private javax.swing.JTextField jTextField2;
+    private javax.swing.JToggleButton jToggleButton1;
+    private javax.swing.JToggleButton jToggleButton2;
     private javax.swing.JButton logoutBTN;
     private javax.swing.JToggleButton marketsimBTN;
     private javax.swing.JToggleButton myorderBTN;
@@ -2041,26 +2556,28 @@ public class DashboardFrame extends javax.swing.JFrame {
     private javax.swing.JToggleButton orderbookBTN;
     private javax.swing.JPanel pageCards;
     private javax.swing.JLabel pageTitle;
-    private javax.swing.JLabel pageTitle1;
-    private javax.swing.JLabel pageTitle2;
-    private javax.swing.JLabel pageTitle3;
     private javax.swing.JLabel pageTitle4;
     private javax.swing.JToggleButton placeorderBTN;
     private stocksim.ui.RoundedPanel portfolioValueCard;
+    private stocksim.ui.RoundedPanel portfolioValueCard1;
     private stocksim.ui.RoundedPanel reservedCashCard;
+    private stocksim.ui.RoundedPanel reservedCashCard1;
     private stocksim.ui.RoundedPanel roundedPanel1;
     private stocksim.ui.RoundedPanel roundedPanel10;
     private stocksim.ui.RoundedPanel roundedPanel11;
     private stocksim.ui.RoundedPanel roundedPanel12;
+    private stocksim.ui.RoundedPanel roundedPanel13;
     private stocksim.ui.RoundedPanel roundedPanel2;
     private stocksim.ui.RoundedPanel roundedPanel3;
     private stocksim.ui.RoundedPanel roundedPanel4;
     private stocksim.ui.RoundedPanel roundedPanel5;
     private stocksim.ui.RoundedPanel roundedPanel6;
     private stocksim.ui.RoundedPanel roundedPanel7;
+    private stocksim.ui.RoundedPanel roundedPanel8;
     private stocksim.ui.RoundedPanel roundedPanel9;
     private javax.swing.JPanel sideNav;
     private javax.swing.JPanel statsPanel;
+    private javax.swing.JPanel statsPanel1;
     private javax.swing.JToggleButton stockMarketBTN;
     private javax.swing.JPanel stockMarketPanel;
     private javax.swing.JLabel stockMarketPanelheader;
@@ -2068,13 +2585,8 @@ public class DashboardFrame extends javax.swing.JFrame {
     private javax.swing.JLabel titleLabel;
     private javax.swing.JToggleButton tradehistoryBTN;
     private stocksim.ui.RoundedPanel unrealizedProfitCard;
+    private stocksim.ui.RoundedPanel unrealizedProfitCard1;
     private javax.swing.JLabel updatetime;
-    private javax.swing.JLabel updatetime1;
-    private javax.swing.JLabel updatetime2;
-    private javax.swing.JLabel updatetime3;
     private javax.swing.JLabel username;
-    private javax.swing.JLabel username1;
-    private javax.swing.JLabel username2;
-    private javax.swing.JLabel username3;
     // End of variables declaration//GEN-END:variables
 }
